@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>港邊音樂祭：角色漫遊</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="libraries/p5.min.js"></script>
+    <script src="sketch.js" defer></script>
+  </head>
+  <body>
+    <main class="game-frame" aria-label="港邊音樂祭角色漫遊遊戲">
+      <div id="game"></div>
+      <canvas id="fireworks-layer" aria-hidden="true"></canvas>
+      <section id="intro-screen" class="map-intro" aria-label="台灣、高雄與駁二地圖空拍導覽">
+        <div class="map-stars" aria-hidden="true"></div>
+        <div class="map-hud" aria-hidden="true">
+          <span>港灣定位系統</span>
+          <span class="map-live"><i></i> LIVE FLIGHT</span>
+        </div>
+        <svg class="map-art" viewBox="0 0 1200 675" role="img" aria-label="從台灣全島拉近至高雄港與駁二藝術特區的向量地圖">
+          <defs>
+            <linearGradient id="island-fill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#ffe8a6"/>
+              <stop offset="0.5" stop-color="#eaa95b"/>
+              <stop offset="1" stop-color="#be6a43"/>
+            </linearGradient>
+            <linearGradient id="port-water" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#0d3352"/>
+              <stop offset="1" stop-color="#071728"/>
+            </linearGradient>
+            <filter id="map-glow-warm" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="7" result="blur"/>
+              <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.9  0 1 0 0 0.55  0 0 1 0 0.22  0 0 0 1 0" result="colored"/>
+              <feMerge><feMergeNode in="colored"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="map-glow-cyan" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g class="scene-taiwan">
+            <path class="taiwan-outline" d="M653 102 C675 119 700 139 709 168 C722 209 736 242 731 278 C727 318 716 351 724 383 C728 418 707 453 694 482 C680 516 662 545 642 558 C623 538 609 517 599 487 C584 454 578 422 583 390 C572 357 572 325 578 294 C579 261 588 226 600 198 C610 164 627 130 653 102 Z"/>
+            <path class="island-contour" d="M651 126 C624 180 604 242 594 300 C587 357 590 419 615 478 M678 159 C697 225 713 294 699 359 C690 419 673 475 642 526"/>
+            <path class="taiwan-road" d="M660 146 C643 212 626 277 625 339 C624 392 637 442 646 497"/>
+            <path class="taiwan-road" d="M610 218 C640 236 680 248 718 263 M591 342 C625 330 677 334 717 350 M600 419 C626 410 668 422 703 438"/>
+            <g class="island-sparkles">
+              <circle cx="640" cy="214" r="3"/><circle cx="689" cy="285" r="2.5"/><circle cx="611" cy="360" r="3"/>
+              <circle cx="680" cy="405" r="2.5"/><circle cx="636" cy="470" r="3"/>
+            </g>
+            <g class="small-islands">
+              <ellipse cx="474" cy="386" rx="8" ry="3" transform="rotate(-24 474 386)"/>
+              <ellipse cx="490" cy="376" rx="6" ry="2.5" transform="rotate(-20 490 376)"/>
+              <ellipse cx="470" cy="398" rx="4" ry="2"/>
+              <circle cx="655" cy="591" r="5"/><circle cx="677" cy="615" r="4"/>
+            </g>
+            <text class="map-label island-label" x="735" y="306">TAIWAN</text>
+            <text class="map-label minor-label" x="442" y="365">澎湖</text>
+            <text class="map-label minor-label" x="686" y="623">綠島 · 蘭嶼</text>
+            <g class="radar radar-taiwan" transform="translate(611 466)">
+              <circle class="radar-ring" r="18"/><circle class="radar-ring" r="18"/>
+              <circle class="radar-ring" r="18"/><circle class="radar-core" r="5"/>
+            </g>
+            <path class="route-line" d="M608 464 C594 421 600 365 620 312 C633 278 650 248 665 226"/>
+            <text class="map-label location-label" x="531" y="505">高雄 Kaohsiung</text>
+          </g>
+          <g class="scene-kaohsiung">
+            <path class="city-land" d="M0 0 H1200 V675 H0 Z"/>
+            <path class="coastline" d="M190 0 C232 91 217 155 263 215 C305 269 291 333 344 382 C388 424 394 486 456 522 C510 553 531 613 581 675"/>
+            <path class="coastline-inner" d="M207 0 C249 90 233 151 279 209 C322 264 307 329 359 373 C408 418 411 477 469 513 C525 548 545 606 600 675"/>
+            <path class="cijin-island" d="M124 76 C157 123 161 173 176 219 C194 268 205 317 225 363 C241 403 257 453 275 504 L250 524 C225 478 210 434 193 390 C171 334 158 291 143 242 C127 193 112 145 95 104 Z"/>
+            <path class="port-channel" d="M283 277 C390 301 452 357 521 390 C585 421 637 444 730 441 C801 438 878 400 945 407"/>
+            <path class="port-channel" d="M314 480 C414 443 477 456 550 491 C620 525 701 538 807 502"/>
+            <path class="port-basin" d="M450 238 C518 218 587 239 604 284 C622 331 580 368 522 361 C469 354 424 305 450 238 Z"/>
+            <path class="port-basin" d="M619 323 C687 296 752 319 770 360 C789 404 742 430 680 416 C632 405 592 362 619 323 Z"/>
+            <path class="city-road" d="M310 80 C447 128 550 129 694 89 C811 57 917 69 1071 123 M345 180 C493 225 633 196 770 160 C880 131 991 157 1128 205 M408 567 C513 532 611 572 708 610 C805 648 912 617 1044 559"/>
+            <path class="love-river" d="M946 12 C910 87 949 140 904 198 C869 243 913 296 864 344 C823 385 845 430 803 469 C777 495 784 530 746 564"/>
+            <path class="love-river-edge" d="M953 12 C917 87 956 140 911 198 C876 243 920 296 871 344 C830 385 852 430 810 469 C784 495 791 530 753 564"/>
+            <g class="city-lights">
+              <circle cx="375" cy="128" r="3"/><circle cx="421" cy="177" r="2.5"/><circle cx="737" cy="116" r="3"/>
+              <circle cx="823" cy="224" r="2.5"/><circle cx="1010" cy="320" r="3"/><circle cx="932" cy="491" r="2.5"/>
+              <circle cx="559" cy="601" r="3"/><circle cx="370" cy="535" r="2.5"/>
+            </g>
+            <text class="map-label minor-label" x="109" y="565">旗津半島</text>
+            <text class="map-label minor-label" x="867" y="288">愛河</text>
+            <text class="map-label minor-label" x="406" y="197">高雄港</text>
+            <text class="map-label city-title" x="733" y="103">高雄市</text>
+            <g class="radar radar-city" transform="translate(550 400)">
+              <circle class="radar-ring" r="23"/><circle class="radar-ring" r="23"/>
+              <circle class="radar-ring" r="23"/><circle class="radar-core" r="6"/>
+            </g>
+            <path class="route-line" d="M536 399 C503 368 485 334 474 297 C462 254 446 220 421 193"/>
+            <text class="map-label location-label" x="485" y="448">高雄港灣定位點</text>
+          </g>
+          <g class="scene-pier2">
+            <path class="pier-waterline" d="M0 489 C173 467 275 499 400 480 C538 459 686 496 818 475 C943 456 1056 473 1200 448"/>
+            <path class="pier-road" d="M0 542 H1200 M0 574 H1200 M89 0 V675 M1114 0 V675"/>
+            <g class="warehouse-group">
+              <path class="warehouse-roof" d="M204 292 L280 246 L355 292 Z"/>
+              <rect class="warehouse" x="214" y="292" width="133" height="152" rx="3"/>
+              <path class="warehouse-roof" d="M352 274 L430 231 L509 274 Z"/>
+              <rect class="warehouse" x="363" y="274" width="137" height="170" rx="3"/>
+              <path class="warehouse-roof" d="M510 294 L585 250 L661 294 Z"/>
+              <rect class="warehouse" x="522" y="294" width="128" height="150" rx="3"/>
+              <path class="warehouse-roof" d="M660 278 L739 233 L817 278 Z"/>
+              <rect class="warehouse" x="672" y="278" width="136" height="166" rx="3"/>
+              <path class="warehouse-roof" d="M816 301 L886 260 L957 301 Z"/>
+              <rect class="warehouse" x="827" y="301" width="118" height="143" rx="3"/>
+              <g class="warehouse-details">
+                <path d="M231 323 H330 M231 347 H330 M231 371 H330 M231 395 H330"/>
+                <path d="M380 307 H483 M380 333 H483 M380 359 H483 M380 385 H483"/>
+                <path d="M539 324 H633 M539 350 H633 M539 376 H633 M539 402 H633"/>
+                <path d="M690 311 H790 M690 337 H790 M690 363 H790 M690 389 H790"/>
+                <path d="M844 329 H929 M844 355 H929 M844 381 H929 M844 407 H929"/>
+              </g>
+              <g class="warehouse-doors">
+                <path d="M247 443 V376 H298 V443 M397 444 V370 H454 V444 M552 444 V379 H606 V444 M701 444 V370 H757 V444 M847 444 V381 H895 V444"/>
+              </g>
+            </g>
+            <g class="bridge">
+              <path class="bridge-arch" d="M110 458 C257 291 419 284 572 448 C720 285 884 292 1085 447"/>
+              <path class="bridge-deck" d="M102 460 H1094"/>
+              <path class="bridge-pylon" d="M572 448 V398 M562 398 H582 M108 450 V430 M1085 450 V430"/>
+              <path class="bridge-cable" d="M199 391 L199 459 M290 335 L290 459 M389 318 L389 459 M478 362 L478 459 M672 363 L672 459 M764 319 L764 459 M862 337 L862 459 M979 397 L979 459"/>
+            </g>
+            <circle class="pier-location-glow" cx="588" cy="339" r="40"/>
+            <circle class="pier-location-core" cx="588" cy="339" r="9"/>
+            <text class="map-label pier-title" x="588" y="208" text-anchor="middle">駁二藝術特區</text>
+            <text class="map-label pier-subtitle" x="588" y="235" text-anchor="middle">PIER-2 ART CENTER</text>
+            <text class="music-note note-one" x="224" y="204">♫</text>
+            <text class="music-note note-two" x="892" y="213">♪</text>
+            <text class="music-note note-three" x="1014" y="315">♬</text>
+            <text class="music-note note-four" x="307" y="226">♪</text>
+          </g>
+        </svg>
+        <div class="map-caption" aria-live="polite">
+          <span class="caption-step caption-taiwan"><b>01</b>　📍 台灣 · 陽光與海風交織的島嶼</span>
+          <span class="caption-step caption-kaohsiung" hidden><b>02</b>　⚓ 高雄 · 充滿熱情與港灣文化的海港城市</span>
+          <span class="caption-step caption-pier2" hidden><b>03</b>　🎸 藝術特區 · 港邊大港音樂節！</span>
+        </div>
+      </section>
+      <button id="music-toggle" class="music-toggle" type="button" aria-label="點擊啟用背景音樂" title="點擊啟用背景音樂">
+        ♫
+      </button>
+    </main>
+  </body>
+</html>
